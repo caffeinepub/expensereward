@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Expense management app with earnings tracking, a rewarding/savings system, portfolio tracking features, and a vibrant dopaminergic UI.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Vibrant confetti burst particle effect illustration with neon gold, electric green, hot pink, and cyan colors on a transparent background (confetti-burst.dim_400x400.png)\n- Animated-style milestone celebration trophy icon with gradient gold and sparkle effects on transparent background (milestone-trophy.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-an-expense-management-ui-with-a-dashboard-showing-a-summary-of-total-spending-this-month-vs-budget-a-categorized-breakdown-donut-pie-chart-and-a-list-of-recent-expenses-with-add-edit-delete-functionality-include-a-form-to-add-edit-expenses-with-fields-for-amount-category-date-and-note",
+      "title": "Build an Expense Management UI with a dashboard showing: a summary of total spending this month vs. budget, a categorized breakdown (donut/pie chart), and a list of recent expenses with add/edit/delete functionality. Include a form to add/edit expenses with fields for amount, category, date, and note.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-rewards-savings-ui-page-showing-current-points-total-earned-badges-with-visual-icons-illustrations-progress-toward-the-next-badge-tier-a-savings-streak-or-milestone-tracker-and-a-leaderboard-style-progress-bar-for-monthly-budget-adherence-users-can-set-or-update-their-monthly-budget-from-this-page",
+      "title": "Build a Rewards & Savings UI page showing: current points total, earned badges with visual icons/illustrations, progress toward the next badge tier, a savings streak or milestone tracker, and a leaderboard-style progress bar for monthly budget adherence. Users can set or update their monthly budget from this page.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-portfolio-tracker-ui-page-showing-total-portfolio-value-a-list-of-all-assets-with-their-type-quantity-current-price-and-gain-loss-color-coded-green-red-an-overall-gain-loss-summary-and-forms-to-add-edit-or-remove-assets",
+      "title": "Build a Portfolio Tracker UI page showing: total portfolio value, a list of all assets with their type, quantity, current price, and gain/loss (color-coded green/red), an overall gain/loss summary, and forms to add, edit, or remove assets.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-dark-green-and-gold-financial-dashboard-visual-theme-across-the-entire-app-use-a-dark-background-with-rich-emerald-forest-green-primary-accents-and-warm-gold-highlights-for-rewards-and-positive-metrics-use-clean-sans-serif-typography-card-based-layouts-subtle-gradients-and-smooth-micro-animations-for-a-premium-fintech-feel-the-navigation-should-include-tabs-sidebar-for-dashboard-rewards-and-portfolio-sections",
+      "title": "Apply a cohesive dark-green and gold financial dashboard visual theme across the entire app. Use a dark background with rich emerald/forest green primary accents and warm gold highlights for rewards and positive metrics. Use clean sans-serif typography, card-based layouts, subtle gradients, and smooth micro-animations for a premium fintech feel. The navigation should include tabs/sidebar for: Dashboard, Rewards, and Portfolio sections.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-use-a-custom-app-logo-and-a-rewards-badge-illustration-set-as-static-assets-in-frontend-public-assets-generated",
+      "title": "Generate and use a custom app logo and a rewards badge illustration set as static assets in frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-earnings-section-to-the-dashboard-page-display-a-monthly-earnings-summary-card-total-earned-this-month-a-categorized-earnings-breakdown-bar-or-donut-chart-and-a-list-of-recent-earnings-entries-with-add-edit-delete-functionality-include-a-form-to-add-edit-earnings-with-fields-for-amount-category-date-and-note-show-a-net-balance-card-total-earnings-minus-total-expenses-for-the-month",
+      "title": "Add an Earnings section to the Dashboard page. Display a monthly earnings summary card (total earned this month), a categorized earnings breakdown (bar or donut chart), and a list of recent earnings entries with add/edit/delete functionality. Include a form to add/edit earnings with fields for amount, category, date, and note. Show a net balance card (total earnings minus total expenses for the month).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-vibrant-colorful-visual-enhancements-across-the-entire-app-ui-introduce-brighter-and-more-varied-accent-colors-electric-green-vivid-gold-coral-cyan-highlights-alongside-the-existing-dark-green-and-gold-palette-add-gradient-backgrounds-to-summary-cards-and-hero-sections-animated-gradient-borders-on-key-interactive-elements-smooth-page-transition-animations-and-engaging-hover-micro-interactions-scale-glow-color-shift-on-buttons-cards-and-nav-items-throughout-dashboard-rewards-and-portfolio-pages",
+      "title": "Apply vibrant, colorful visual enhancements across the entire app UI. Introduce brighter and more varied accent colors (electric green, vivid gold, coral, cyan highlights) alongside the existing dark-green and gold palette. Add gradient backgrounds to summary cards and hero sections, animated gradient borders on key interactive elements, smooth page transition animations, and engaging hover micro-interactions (scale, glow, color shift) on buttons, cards, and nav items throughout Dashboard, Rewards, and Portfolio pages.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Expense tracking: add, categorize, and view expenses",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Rewarding system to incentivize saving money (e.g., badges, points, milestones)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Portfolio tracking: monitor investments, assets, and overall net worth",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement a backend data model and API for expenses: create, read, update, and delete expense entries. Each expense must have an amount, category (e.g., Food, Transport, Entertainment, Health, Housing, Other), date, and optional note. Store all expenses per user principal.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement a backend rewarding/savings system. Track total spending per month against a user-defined monthly budget. Award points and badges when users stay under budget (e.g., 'Under Budget Bronze' at 10% savings, 'Silver' at 20%, 'Gold' at 30%+). Track cumulative savings milestones (e.g., saved $100, $500, $1000 total). Expose endpoints to get the current reward status, point total, earned badges, and savings milestones.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a backend data model and API for portfolio tracking. Users can add, edit, and remove portfolio assets (e.g., stocks, crypto, real estate, cash). Each asset has a name, ticker/symbol (optional), asset type, quantity, purchase price, and current price. Provide endpoints to list all assets and compute total portfolio value and per-asset gain/loss.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add earnings tracking: users can log income/earnings entries (amount, category, date, note) and view them alongside expenses for a full financial picture.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Revamp the reward system to be more dopaminergic and visually appealing: add animations, colorful confetti/particle effects on badge unlocks, bold vibrant colors, satisfying progress bars, and engaging milestone celebrations.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Make the overall UI more colorful and visually stimulating — brighter accent colors, gradients, animated transitions, and engaging micro-interactions throughout the app.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add a backend data model and API for earnings tracking. Users can log income/earnings entries with fields: amount, category (e.g., Salary, Freelance, Investment, Gift, Other), date, and optional note. Store all earnings per user principal. Provide endpoints to create, read, update, and delete earnings entries, and to retrieve a monthly earnings summary.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Update the backend rewards system to factor in earnings data. Award bonus points and badges when users achieve positive net savings (earnings minus expenses). Update the rewards calculation logic to incorporate monthly net savings rate in addition to budget adherence.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Revamp the Rewards page to be highly dopaminergic and visually stimulating. Add animated confetti/particle burst effects when a badge is earned or a milestone is reached. Use bold, vibrant gradient colors (neon gold, electric green, vivid purple, hot pink accents) for badge cards, progress bars, and milestone markers. Add satisfying animated progress bars that fill with a glow/pulse effect. Include a celebratory animated banner or modal for milestone achievements. Add micro-animations (bounce, scale pop, shimmer) on badge cards when hovered or newly unlocked. Make the points counter animate (count-up) when points increase.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "ExpenseReward",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

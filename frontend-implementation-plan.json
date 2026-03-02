@@ -1,0 +1,135 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add Earnings Tracking & Dopaminergic Reward System Revamp",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Add an Earnings section to the Dashboard page with monthly summary, categorized breakdown chart, recent earnings list, add/edit/delete functionality, and net balance display",
+      "acceptanceCriteria": [
+        "Dashboard displays a 'Total Earned This Month' summary card",
+        "A net balance card (earnings - expenses) is visible on the dashboard",
+        "A categorized earnings chart is displayed alongside the expense chart",
+        "An earnings list shows recent entries with edit and delete actions",
+        "An EarningsForm dialog allows adding and editing earnings with amount, category, date, and note fields",
+        "Mutations call the backend earnings endpoints and invalidate relevant queries on success"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add React Query hooks for earnings operations: useGetEarnings (query for fetching earnings list), useGetMonthlyEarningsSummary (query for monthly total and category breakdown), useCreateEarning (mutation), useUpdateEarning (mutation), useDeleteEarning (mutation). Each mutation should invalidate both earnings queries on success."
+        },
+        {
+          "path": "frontend/src/components/EarningsForm.tsx",
+          "operation": "create",
+          "description": "Create a dialog form component for adding or editing earnings entries. Include fields for amount (number), category (select with options: Salary, Freelance, Investment, Gift, Other), date (date picker), and note (optional textarea). Use react-hook-form for validation and useCreateEarning/useUpdateEarning mutations. Show toast notifications on success/error. Accept optional earningId prop to support edit mode."
+        },
+        {
+          "path": "frontend/src/components/EarningsChart.tsx",
+          "operation": "create",
+          "description": "Create a donut/pie chart component using Recharts to visualize earnings by category. Accept earnings data grouped by category as props. Use distinct colors for each earnings category (Salary: blue, Freelance: purple, Investment: teal, Gift: pink, Other: gray). Include a legend and display category labels with amounts."
+        },
+        {
+          "path": "frontend/src/components/EarningsList.tsx",
+          "operation": "create",
+          "description": "Create a component that displays a sorted list of earnings entries (most recent first). Show amount, category with icon/color, date, and optional note for each entry. Include edit and delete action buttons. Use a confirmation dialog for delete operations. Integrate useDeleteEarning mutation and trigger EarningsForm dialog for edits."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Add an Earnings section below the existing Expenses section. Display three new summary cards: 'Total Earned This Month' (from useGetMonthlyEarningsSummary), 'Net Balance' (earnings minus expenses for the month), and 'Monthly Savings Rate' (percentage). Add an EarningsChart component showing category breakdown. Include the EarningsList component with an 'Add Earning' button that opens the EarningsForm dialog. Arrange the earnings section in a responsive grid matching the existing expenses layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Revamp the Rewards page with dopaminergic visual enhancements including animated confetti effects, vibrant gradient colors, satisfying progress animations, celebratory modals, micro-animations on badges, and animated points counter",
+      "acceptanceCriteria": [
+        "Confetti or particle burst animation plays when a badge is earned or milestone unlocked",
+        "Badge cards use vivid gradient colors and have a shimmer/glow effect on hover",
+        "Progress bars animate smoothly with a glowing fill effect",
+        "A celebratory modal or banner appears when a major milestone is hit",
+        "Points total animates with a count-up effect when it changes",
+        "Newly earned badges have a pop/bounce entrance animation",
+        "Locked badges appear desaturated with a clear 'locked' visual treatment"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ConfettiEffect.tsx",
+          "operation": "create",
+          "description": "Create a confetti/particle burst animation component using canvas or a lightweight animation library (e.g., react-confetti or canvas-confetti). Accept trigger prop to play the animation. Use vibrant neon colors: gold (#FFD700), electric green (#39FF14), hot pink (#FF69B4), and cyan (#00FFFF). The component should render particles that burst from center and fall with gravity. Wire the generated image frontend/public/assets/generated/confetti-burst.dim_400x400.png as a texture or reference if needed."
+        },
+        {
+          "path": "frontend/src/components/CelebrationModal.tsx",
+          "operation": "create",
+          "description": "Create a celebratory modal component for milestone achievements. Display the generated milestone trophy image frontend/public/assets/generated/milestone-trophy.dim_256x256.png, a congratulatory message, and milestone details. Include vibrant gradient background and animated entrance (scale + fade in). Trigger ConfettiEffect when modal opens. Accept props for milestone name, description, and isOpen state."
+        },
+        {
+          "path": "frontend/src/components/AnimatedCounter.tsx",
+          "operation": "create",
+          "description": "Create a reusable animated counter component that smoothly counts up from a previous value to a new value. Use requestAnimationFrame or a library like react-countup for smooth number transitions. Accept value, duration, and formatting props. Apply a subtle glow effect during the count-up animation."
+        },
+        {
+          "path": "frontend/src/components/BadgeDisplay.tsx",
+          "operation": "modify",
+          "description": "Enhance the existing BadgeDisplay component with dopaminergic visual effects. Apply vivid gradient backgrounds based on badge level: Bronze (copper to orange gradient), Silver (light gray to white gradient with shimmer), Gold (gold to yellow gradient with sparkle). Add a shimmer/glow CSS animation on hover for earned badges. Apply a pop/bounce entrance animation (@keyframes) when a badge is newly unlocked (compare timestamp with last visit). For locked badges, use grayscale filter and 50% opacity with a lock icon overlay."
+        },
+        {
+          "path": "frontend/src/components/ProgressIndicator.tsx",
+          "operation": "modify",
+          "description": "Enhance the existing ProgressIndicator component with animated fill and glow effects. Add CSS transition for width changes with a 0.8s ease-out duration. Apply a glowing box-shadow that pulses during progress changes using CSS animations. Use gradient fills for the progress bar (electric green to cyan gradient). Add a shimmer overlay animation that sweeps across the bar when progress increases."
+        },
+        {
+          "path": "frontend/src/pages/Rewards.tsx",
+          "operation": "modify",
+          "description": "Revamp the Rewards page with dopaminergic enhancements. Replace the static points display with the AnimatedCounter component. Add a ConfettiEffect component that triggers when a new badge is detected (compare current badges with cached previous state). Render the CelebrationModal when a major milestone is reached (e.g., 1000 points, 5000 points, 10000 points). Update badge grid layout to use the enhanced BadgeDisplay components. Add animated page entrance transition (fade + slide up). Apply vibrant gradient backgrounds to summary cards. Use the enhanced ProgressIndicator for budget and savings progress bars."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Apply vibrant, colorful visual enhancements across the entire app UI with brighter accent colors, gradient backgrounds, animated borders, smooth page transitions, and engaging hover micro-interactions",
+      "acceptanceCriteria": [
+        "Summary/stat cards use colorful gradient backgrounds or accent borders",
+        "Buttons and interactive elements have visible hover animations (scale, glow, or color shift)",
+        "Nav items animate on hover and show an active state with a vivid indicator",
+        "Page transitions include a smooth animated enter effect",
+        "The overall palette feels vibrant and energetic while maintaining readability",
+        "Changes are consistent across Dashboard, Rewards, and Portfolio pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add new vibrant accent color tokens to the CSS custom properties: --color-electric-green (OKLCH for #39FF14), --color-vivid-gold (OKLCH for #FFD700), --color-coral (OKLCH for #FF7F50), --color-cyan-highlight (OKLCH for #00FFFF), --color-hot-pink (OKLCH for #FF69B4). Define gradient utility classes: .gradient-gold-purple, .gradient-green-cyan, .gradient-coral-pink. Add keyframe animations for glow-pulse, shimmer-sweep, and scale-pop. Define hover micro-interaction utility classes: .hover-scale, .hover-glow, .hover-color-shift."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme with new vibrant color tokens: electricGreen, vividGold, coral, cyanHighlight, hotPink. Add custom animation configurations for glow-pulse (2s infinite), shimmer (3s infinite), scale-pop (0.3s ease-out), and fade-slide-up (0.5s ease-out). Define custom gradient color stops for the new vibrant gradients. Ensure these colors integrate with the existing green-accent and gold palette."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Enhance the navigation bar with vivid visual effects. Add hover animations to nav links: scale slightly on hover, show an animated gradient underline or glow effect. Apply a vivid gradient border or glow to the active nav item. Add hover micro-interactions to the user avatar dropdown (scale + glow). Apply a subtle gradient background to the nav bar itself (dark with gold/green accents). Ensure smooth transitions (0.3s) for all hover effects."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Apply vibrant visual enhancements to the Dashboard page. Add colorful gradient backgrounds to summary cards (e.g., gold-purple gradient for budget card, green-cyan for earnings). Apply animated gradient borders to key interactive elements (Add Expense/Add Earning buttons). Add a fade-slide-up page entrance animation. Apply hover micro-interactions (scale + glow) to all expense and earning action buttons. Use vivid accent colors for category icons and labels."
+        },
+        {
+          "path": "frontend/src/pages/Portfolio.tsx",
+          "operation": "modify",
+          "description": "Apply vibrant visual enhancements to the Portfolio page. Add gradient backgrounds to the PortfolioSummary cards (e.g., coral-pink gradient for total value, cyan-green for gain/loss). Apply hover scale + glow effects to asset edit/delete buttons. Add a fade-slide-up page entrance animation. Apply animated gradient borders to the Add Asset button. Use vivid accent colors in the asset allocation chart."
+        },
+        {
+          "path": "frontend/src/components/SpendingChart.tsx",
+          "operation": "modify",
+          "description": "Enhance the SpendingChart component with more vibrant category colors using the new accent palette. Apply subtle glow effects to chart segments on hover. Add smooth entrance animations for chart rendering (fade + scale from center)."
+        }
+      ]
+    }
+  ]
+}

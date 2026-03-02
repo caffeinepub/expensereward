@@ -1,0 +1,96 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T00:07:42.867Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Add an Earnings section to the Dashboard page. Display a monthly earnings summary card (total earned this month), a categorized earnings breakdown (bar or donut chart), and a list of recent earnings entries with add/edit/delete functionality. Include a form to add/edit earnings with fields for amount, category, date, and note. Show a net balance card (total earnings minus total expenses for the month).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/EarningsForm.tsx",
+          "frontend/src/components/EarningsChart.tsx",
+          "frontend/src/components/EarningsList.tsx",
+          "frontend/src/pages/Dashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/pages/Dashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Update the backend rewards system to factor in earnings data. Award bonus points and badges when users achieve positive net savings (earnings minus expenses). Update the rewards calculation logic to incorporate monthly net savings rate in addition to budget adherence.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Revamp the Rewards page to be highly dopaminergic and visually stimulating. Add animated confetti/particle burst effects when a badge is earned or a milestone is reached. Use bold, vibrant gradient colors (neon gold, electric green, vivid purple, hot pink accents) for badge cards, progress bars, and milestone markers. Add satisfying animated progress bars that fill with a glow/pulse effect. Include a celebratory animated banner or modal for milestone achievements. Add micro-animations (bounce, scale pop, shimmer) on badge cards when hovered or newly unlocked. Make the points counter animate (count-up) when points increase.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/ConfettiEffect.tsx",
+          "frontend/src/components/CelebrationModal.tsx",
+          "frontend/src/components/AnimatedCounter.tsx",
+          "frontend/src/components/BadgeDisplay.tsx",
+          "frontend/src/components/ProgressIndicator.tsx",
+          "frontend/src/pages/Rewards.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Apply vibrant, colorful visual enhancements across the entire app UI. Introduce brighter and more varied accent colors (electric green, vivid gold, coral, cyan highlights) alongside the existing dark-green and gold palette. Add gradient backgrounds to summary cards and hero sections, animated gradient borders on key interactive elements, smooth page transition animations, and engaging hover micro-interactions (scale, glow, color shift) on buttons, cards, and nav items throughout Dashboard, Rewards, and Portfolio pages.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/pages/Dashboard.tsx",
+          "frontend/src/pages/Portfolio.tsx",
+          "frontend/src/components/SpendingChart.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Dashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Add a backend data model and API for earnings tracking. Users can log income/earnings entries with fields: amount, category (e.g., Salary, Freelance, Investment, Gift, Other), date, and optional note. Store all earnings per user principal. Provide endpoints to create, read, update, and delete earnings entries, and to retrieve a monthly earnings summary.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/confetti-burst.dim_400x400.png",
+    "frontend/public/assets/generated/milestone-trophy.dim_256x256.png",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/Dashboard.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "frontend/src/pages/Portfolio.tsx": "Complete Portfolio page displaying total portfolio value summary, asset allocation donut chart by type, and a full asset list with add/edit/delete functionality via AssetForm modal.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations (user profile, expenses, rewards, portfolio) — removed the non-existent `useComputeAndUpdateRewards` hook that called a missing backend method.",
+  "frontend/src/pages/Dashboard.tsx": "Dashboard page showing monthly spending stats, budget progress, spending chart, and expense list — removed the \"Sync Rewards\" button and its dependency on the removed `useComputeAndUpdateRewards` hook."
+}

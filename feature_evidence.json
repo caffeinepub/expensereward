@@ -1,0 +1,44 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-an-earnings-section-to-the-dashboard-page-display-a-monthly-earnings-summary-card-total-earned-this-month-a-categorized-earnings-breakdown-bar-or-donut-chart-and-a-list-of-recent-earnings-entries-with-add-edit-delete-functionality-include-a-form-to-add-edit-earnings-with-fields-for-amount-category-date-and-note-show-a-net-balance-card-total-earnings-minus-total-expenses-for-the-month",
+      "featureTitle": "Add an Earnings section to the Dashboard page. Display a monthly earnings summary card (total earned this month), a categorized earnings breakdown (bar or donut chart), and a list of recent earnings entries with add/edit/delete functionality. Include a form to add/edit earnings with fields for amount, category, date, and note. Show a net balance card (total earnings minus total expenses for the month).",
+      "files": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-vibrant-colorful-visual-enhancements-across-the-entire-app-ui-introduce-brighter-and-more-varied-accent-colors-electric-green-vivid-gold-coral-cyan-highlights-alongside-the-existing-dark-green-and-gold-palette-add-gradient-backgrounds-to-summary-cards-and-hero-sections-animated-gradient-borders-on-key-interactive-elements-smooth-page-transition-animations-and-engaging-hover-micro-interactions-scale-glow-color-shift-on-buttons-cards-and-nav-items-throughout-dashboard-rewards-and-portfolio-pages",
+      "featureTitle": "Apply vibrant, colorful visual enhancements across the entire app UI. Introduce brighter and more varied accent colors (electric green, vivid gold, coral, cyan highlights) alongside the existing dark-green and gold palette. Add gradient backgrounds to summary cards and hero sections, animated gradient borders on key interactive elements, smooth page transition animations, and engaging hover micro-interactions (scale, glow, color shift) on buttons, cards, and nav items throughout Dashboard, Rewards, and Portfolio pages.",
+      "files": [
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

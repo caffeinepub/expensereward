@@ -1,0 +1,67 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T00:07:42.864Z",
+  "summary": "The diff shows very limited changes: a migration module was added, backend/main.mo was partially shown but truncated, useQueries.ts was modified (but only shows existing expense/rewards hooks with no earnings hooks), Dashboard.tsx was modified (but shows no earnings section), and project_state.json/frontend-file-summaries.txt were updated. The vast majority of the requirements (REQ-9 through REQ-13) appear to be missing or only minimally addressed based on the available diff evidence.",
+  "missing_requirements": [
+    {
+      "id": "REQ-9",
+      "requirement": "Add a backend data model and API for earnings tracking with createEarning, getEarnings, updateEarning, deleteEarning, and getMonthlyEarningsSummary endpoints, storing earnings per user principal.",
+      "reason": "The backend/main.mo is truncated and shows no earnings types, state, or endpoints. The useQueries.ts shows no earnings-related hooks. No evidence of earnings CRUD or monthly summary endpoints.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Add an Earnings section to the Dashboard page with a 'Total Earned This Month' card, net balance card, categorized earnings chart, earnings list with add/edit/delete, and EarningsForm dialog.",
+      "reason": "Dashboard.tsx is truncated but shows only expense-related imports and components. No earnings imports, EarningsForm, earnings chart, earnings list, or net balance card are visible. useQueries.ts shows no earnings mutation hooks.",
+      "evidence": [
+        "frontend/src/pages/Dashboard.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Update backend rewards system to factor in earnings data, award bonus points/badges for positive net savings, and incorporate monthly net savings rate into rewards calculation.",
+      "reason": "The backend/main.mo is truncated and shows no earnings-aware reward logic. The RewardStatus type visible in the truncated portion shows no net savings fields. No evidence of earnings-based badge or points logic.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Revamp the Rewards page with confetti/particle burst animations, vivid gradient colors, animated glowing progress bars, celebratory modal/banner, count-up points animation, pop/bounce badge animations, and locked badge visual treatment.",
+      "reason": "No Rewards page file appears in the diff at all. No evidence of confetti animations, animated progress bars, milestone modals, count-up effects, or any Rewards page revamp.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Apply vibrant colorful visual enhancements across Dashboard, Rewards, and Portfolio pages with gradient card backgrounds, animated gradient borders, page transition animations, and hover micro-interactions.",
+      "reason": "Dashboard.tsx shows a basic layout with 'card-premium' class and 'animate-fade-in' but no evidence of the full set of enhancements across all three pages. Portfolio and Rewards pages are not shown in the diff.",
+      "evidence": [
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "A migration module (backend/migration.mo) was added that defines OldActor/OldExpense types and a passthrough migration function.",
+      "reason": "No requirement in the build request asked for a migration module or data migration infrastructure.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "confidence": 0.35,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/Dashboard.tsx",
+    "project_state.json"
+  ]
+}
